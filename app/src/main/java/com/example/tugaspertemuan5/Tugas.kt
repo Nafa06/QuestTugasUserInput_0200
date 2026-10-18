@@ -242,7 +242,16 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                     containerColor = colorResource(id = R.color.result_box_bg)
                 )
             ) {
-
+                Column(
+                    modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_small)),
+                    verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.spacing_small))
+                ) {
+                    Text(text = stringResource(id = R.string.result_name, submittedData[0]), color = colorResource(id = R.color.result_box_text))
+                    Text(text = stringResource(id = R.string.result_email, submittedData[1]), color = colorResource(id = R.color.result_box_text))
+                    Text(text = stringResource(id = R.string.result_dob, submittedData[2]), color = colorResource(id = R.color.result_box_text))
+                    Text(text = stringResource(id = R.string.result_experience, submittedData[3]), color = colorResource(id = R.color.result_box_text))
+                    Text(text = stringResource(id = R.string.result_skill, submittedData[4]), color = colorResource(id = R.color.result_box_text))
+                }
             }
         }
         Spacer(modifier = Modifier.height(60.dp))
