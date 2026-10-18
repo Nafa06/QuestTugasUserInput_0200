@@ -194,6 +194,10 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                             Checkbox(checked = isAndroidChecked, onCheckedChange = { isAndroidChecked = it; isSubmitted = false })
                             Text(text = stringResource(id = R.string.skill_android))
                         }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = isUiUxChecked, onCheckedChange = { isUiUxChecked = it; isSubmitted = false })
+                            Text(text = stringResource(id = R.string.skill_uiux))
+                        }
                     }
                 }
             }
