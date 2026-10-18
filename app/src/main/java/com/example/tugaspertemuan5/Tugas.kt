@@ -24,6 +24,10 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -149,7 +153,29 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius))
                         )
-
+                        ExposedDropdownMenuBox(
+                            expanded = isDropdownExpanded,
+                            onExpandedChange = { isDropdownExpanded = !isDropdownExpanded },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            OutlinedTextField(
+                                value = experience,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(id = R.string.label_experience)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = isDropdownExpanded) },
+                                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true).fillMaxWidth(),
+                                shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius))
+                            )
+                            ExposedDropdownMenu(
+                                expanded = isDropdownExpanded,
+                                onDismissRequest = { isDropdownExpanded = false }
+                            ) {
+                                DropdownMenuItem(text = { Text(stringResource(id = R.string.exp_beginner)) }, onClick = { experience = "Beginner"; isDropdownExpanded = false; isSubmitted = false })
+                                DropdownMenuItem(text = { Text(stringResource(id = R.string.exp_intermediate)) }, onClick = { experience = "Intermediate"; isDropdownExpanded = false; isSubmitted = false })
+                                DropdownMenuItem(text = { Text(stringResource(id = R.string.exp_advanced)) }, onClick = { experience = "Advanced"; isDropdownExpanded = false; isSubmitted = false })
+                            }
+                        }
                     }
                 }
             }
