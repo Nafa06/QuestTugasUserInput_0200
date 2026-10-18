@@ -122,6 +122,13 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                             shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius))
                         )
                     }
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it; isSubmitted = false },
+                        label = { Text(stringResource(id = R.string.label_email)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius))
+                    )
                 }
             }
         }
