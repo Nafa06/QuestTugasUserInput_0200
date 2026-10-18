@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -232,6 +233,17 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
         }
         if (isSubmitted) {
             Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(id = R.dimen.padding_medium)),
+                shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius)),
+                colors = CardDefaults.cardColors(
+                    containerColor = colorResource(id = R.color.result_box_bg)
+                )
+            ) {
+
+            }
         }
         Spacer(modifier = Modifier.height(60.dp))
     }
