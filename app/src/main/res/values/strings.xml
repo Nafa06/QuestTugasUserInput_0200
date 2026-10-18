@@ -1,3 +1,24 @@
 <resources>
     <string name="app_name">TugasPertemuan5</string>
+    <string name="form_title">Form Biodata</string>
+    <string name="form_subtitle">Silahkan isi biodata Anda dibawah ini !!!</string>
+    <string name="label_first_name">Nama Depan</string>
+    <string name="label_last_name">Nama Belakang</string>
+    <string name="label_email">Email</string>
+    <string name="label_dob">Tgl Lahir</string>
+    <string name="label_experience">Experience</string>
+    <string name="label_skills_title">Pilih Skill Anda :</string>
+    <string name="skill_android">Android</string>
+    <string name="skill_uiux">UI/UX</string>
+    <string name="skill_web">Web</string>
+    <string name="btn_proceed">Proceed</string>
+    <string name="cd_bg_image">Header Background</string>
+    <string name="exp_beginner">Beginner</string>
+    <string name="exp_intermediate">Intermediate</string>
+    <string name="exp_advanced">Advanced</string>
+    <string name="result_name">Nama : %1$s</string>
+    <string name="result_email">Email : %1$s</string>
+    <string name="result_dob">Tgl Lahir : %1$s</string>
+    <string name="result_experience">Experience : %1$s</string>
+    <string name="result_skill">Skill : %1$s</string>
 </resources>
