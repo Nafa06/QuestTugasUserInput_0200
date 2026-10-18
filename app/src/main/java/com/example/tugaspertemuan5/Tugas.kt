@@ -129,6 +129,12 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius))
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.spacing_small))
+                    ) {
+
+                    }
                 }
             }
         }
