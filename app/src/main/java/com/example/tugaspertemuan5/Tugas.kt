@@ -24,6 +24,8 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -202,6 +204,28 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                             Checkbox(checked = isWebChecked, onCheckedChange = { isWebChecked = it; isSubmitted = false })
                             Text(text = stringResource(id = R.string.skill_web))
                         }
+                    }
+                    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
+                    Button(
+                        enabled = isFormValid,
+                        onClick = {
+                            val skills = mutableListOf<String>()
+                            if (isAndroidChecked) skills.add("Android")
+                            if (isUiUxChecked) skills.add("UI/UX")
+                            if (isWebChecked) skills.add("Web")
+                            submittedData = listOf("$firstName $lastName", email, birth, experience, skills.joinToString(", "))
+                            isSubmitted = true
+                        },
+                        modifier = Modifier.fillMaxWidth().height(dimensionResource(id = R.dimen.button_height)),
+                        shape = RoundedCornerShape(dimensionResource(id = R.dimen.field_corner_radius)),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colorResource(id = R.color.btn_enabled_bg),
+                            disabledContainerColor = colorResource(id = R.color.btn_disabled_bg),
+                            contentColor = colorResource(id = R.color.btn_enabled_text),
+                            disabledContentColor = colorResource(id = R.color.btn_disabled_text)
+                        )
+                    ) {
+                        Text(text = stringResource(id = R.string.btn_proceed))
                     }
                 }
             }
