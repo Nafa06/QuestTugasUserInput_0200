@@ -184,6 +184,13 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                         modifier = Modifier.fillMaxWidth(),
                         color = colorResource(id = R.color.black)
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                    }
                 }
             }
         }
