@@ -177,6 +177,13 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                             }
                         }
                     }
+                    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_small)))
+                    Text(
+                        text = stringResource(id = R.string.label_skills_title),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.fillMaxWidth(),
+                        color = colorResource(id = R.color.black)
+                    )
                 }
             }
         }
