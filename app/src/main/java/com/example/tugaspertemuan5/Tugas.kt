@@ -1,6 +1,7 @@
 package com.example.tugaspertemuan5
 
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,4 +22,9 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
     var isWebChecked by remember { mutableStateOf(false) }
     var isDropdownExpanded by remember { mutableStateOf(false) }
     var isSubmitted by remember { mutableStateOf(false) }
+    var submittedData by remember { mutableStateOf(listOf<String>()) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    val datePickerState = rememberDatePickerState()
+
+    val isFormValid = firstName.isNotBlank() && lastName.isNotBlank() && email.isNotBlank() && dob.isNotBlank() && experience.isNotBlank() && (isAndroidChecked || isUiUxChecked || isWebChecked)
 }
