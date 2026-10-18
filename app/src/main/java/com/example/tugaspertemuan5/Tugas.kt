@@ -230,5 +230,9 @@ fun FormDataDiri(modifier: Modifier = Modifier) {
                 }
             }
         }
+        if (isSubmitted) {
+            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
+        }
+        Spacer(modifier = Modifier.height(60.dp))
     }
 }
